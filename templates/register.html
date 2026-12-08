@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Create your student account | CareerCompass{% endblock %}
+{% block content %}
+<section class="auth-shell">
+  <div class="auth-aside">
+    <span class="eyebrow eyebrow-light">A LITTLE CLARITY GOES A LONG WAY</span>
+    <h1>Your future is yours to shape.</h1>
+    <p>Create an account to see your personal career recommendations and build a roadmap that makes sense for you.</p>
+    <div class="auth-aside-points"><span>✦ &nbsp; Your own private student space</span><span>◎ &nbsp; Guidance shaped around your interests</span><span>↗ &nbsp; A practical plan for your next steps</span></div>
+  </div>
+  <div class="auth-card">
+    <span class="eyebrow">LET’S GET STARTED</span><h2>Create your account</h2><p class="muted">Your Student ID is generated automatically after registration.</p>
+    {% if errors %}<div class="form-errors" role="alert">{% for error in errors %}<p>{{ error }}</p>{% endfor %}</div>{% endif %}
+    <form method="post" class="form-stack">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Student name<input name="name" autocomplete="name" placeholder="e.g. Maya Chen" value="{{ values.get('name', '') }}" required minlength="2"></label>
+      <label>Email address<input name="email" type="email" autocomplete="email" placeholder="you@college.edu" value="{{ values.get('email', '') }}" required></label>
+      <label>Mobile number<input name="mobile" type="tel" autocomplete="tel" placeholder="Your contact number" value="{{ values.get('mobile', '') }}" required></label>
+      <label>College name<input name="college_name" autocomplete="organization" placeholder="Your college or institution" value="{{ values.get('college_name', '') }}" required></label>
+      <div class="form-two-col">
+        <label>Password<span class="password-wrap"><input name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" required minlength="8"><button class="password-toggle" type="button" aria-label="Show password">Show</button></span></label>
+        <label>Confirm password<input name="confirm_password" type="password" autocomplete="new-password" placeholder="Enter it again" required minlength="8"></label>
+      </div>
+      <button class="button button-primary button-full button-large" type="submit">Create my account <span>→</span></button>
+      <p class="form-footnote">Already registered? <a href="{{ url_for('login') }}">Log in with your Student ID</a></p>
+    </form>
+  </div>
+</section>
+{% endblock %}

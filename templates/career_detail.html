@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ career.name }} careers | CareerCompass{% endblock %}
+{% block content %}
+<section class="page-shell"><a class="back-link" href="{{ url_for('careers') }}">← All career fields</a><div class="career-detail-hero"><span class="career-icon">{{ career.icon }}</span><span class="eyebrow">CAREER FIELD</span><h1>{{ career.name }}</h1><p>{{ career.description }}</p></div>
+  <div class="career-detail-grid">
+    <article class="career-info-card"><span class="info-card-icon icon-blue">▤</span><h2>Qualifications</h2><p>{{ career.qualification }}</p></article>
+    <article class="career-info-card"><span class="info-card-icon icon-purple">✦</span><h2>Skills to build</h2><p>{{ career.skills }}</p></article>
+    <article class="career-info-card"><span class="info-card-icon icon-orange">◎</span><h2>Recommended courses</h2><ul>{% for course in career.courses %}<li>{{ course }}</li>{% endfor %}</ul></article>
+    <article class="career-info-card"><span class="info-card-icon icon-green">⌕</span><h2>Entrance examinations</h2><p>{{ career.exams }}</p></article>
+    <article class="career-info-card"><span class="info-card-icon icon-pink">⌂</span><h2>Higher education</h2><p>{{ career.higher_education }}</p></article>
+    <article class="career-info-card"><span class="info-card-icon icon-orange">↗</span><h2>Opportunities and growth</h2><p>{{ career.jobs }} {{ career.growth }}</p></article>
+  </div>
+  <div class="profile-actions"><a class="button button-outline button-large" href="{{ url_for('careers') }}">Explore other fields</a><a class="button button-primary button-large" href="{{ url_for('recommendations') }}">See my career matches <span>→</span></a></div>
+</section>
+{% endblock %}

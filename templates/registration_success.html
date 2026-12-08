@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Registration complete | CareerCompass{% endblock %}
+{% block content %}
+<section class="success-wrap"><div class="success-card">
+  <div class="success-icon">✓</div><span class="eyebrow">YOU’RE ON YOUR WAY</span>
+  <h1>Welcome, {{ name }}.</h1><p>Your account is ready. Save this Student ID — you’ll use it whenever you log in.</p>
+  <div class="student-id-card"><span>YOUR STUDENT ID</span><strong>{{ student_id }}</strong></div>
+  <a class="button button-primary button-large button-full" href="{{ url_for('login', student_id=student_id) }}">Continue to student login <span>→</span></a>
+  <p class="form-footnote">Tip: keep your Student ID somewhere safe.</p>
+</div></section>
+{% endblock %}

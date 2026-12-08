@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Career recommendations | CareerCompass{% endblock %}
+{% block content %}
+<section class="page-shell">
+  <div class="recommend-intro"><span class="eyebrow">STEP 02 · YOUR POSSIBILITIES</span><h1>Paths that might <span>fit your next chapter.</span></h1><p>These suggestions connect your interests, preferred field, studies and strengths. They’re starting points to explore — not limits on what you can become.</p><div class="match-context"><span>BASED ON YOUR PROFILE</span><b>{{ profile.course_stream }}</b><b>{{ profile.career_field }}</b><b>{{ profile.sector_preference }}</b></div></div>
+  <div class="recommend-grid">
+    {% for item in results %}
+      <article class="recommend-card">
+        <div class="recommend-card-top"><span class="career-icon">{{ item.career.icon }}</span><span class="match-label">MATCH {{ '%02d'|format(loop.index) }}</span></div>
+        <h2>{{ item.career.name }}</h2><p class="recommend-description">{{ item.career.description }}</p>
+        <div class="why-match"><span>WHY IT’S HERE FOR YOU</span><p>{{ item.reason }}</p></div>
+        <div class="recommend-details">
+          <div><small>Education</small><p>{{ item.career.qualification }}</p></div>
+          <div><small>Skills to build</small><p>{{ item.career.skills }}</p></div>
+          <div><small>Courses to explore</small><p>{{ item.career.courses|join(', ') }}</p></div>
+          <div><small>Entrance examinations</small><p>{{ item.career.exams }}</p></div>
+          <div><small>Higher education</small><p>{{ item.career.higher_education }}</p></div>
+          <div><small>Job opportunities</small><p>{{ item.career.jobs }}</p></div>
+          <div><small>Future growth</small><p>{{ item.career.growth }}</p></div>
+        </div>
+        <form action="{{ url_for('select_career') }}" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="career_slug" value="{{ item.slug }}"><button class="button button-primary button-full" type="submit">Build my {{ item.career.name }} roadmap <span>→</span></button></form>
+      </article>
+    {% endfor %}
+  </div>
+  <p class="recommend-note">Your recommendations are guidance for exploration, not a guarantee of course admission or employment. Always verify current requirements with the relevant institution or employer.</p>
+</section>
+{% endblock %}

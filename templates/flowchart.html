@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ career.name }} career roadmap | CareerCompass{% endblock %}
+{% block content %}
+<section class="page-shell flow-page">
+  <div class="page-heading"><span class="eyebrow">STEP 03 · YOUR PERSONAL ROADMAP</span><h1>A path to <span>{{ career.name }}.</span></h1><p>One possible journey based on the career you selected. Explore the steps, take what’s useful and make this roadmap your own.</p></div>
+  <div class="flow-toolbar">
+    <a class="button button-outline button-small" href="{{ url_for('recommendations') }}">← Change career</a>
+    <div class="flow-controls"><button type="button" class="button button-outline button-small" id="zoom-out" aria-label="Zoom out">−</button><span class="zoom-value" id="zoom-value">100%</span><button type="button" class="button button-outline button-small" id="zoom-in" aria-label="Zoom in">+</button><button type="button" class="button button-outline button-small" id="fit-flow">Fit to screen</button><a class="button button-primary button-small" href="{{ url_for('flowchart_pdf') }}">↓ Download as PDF</a></div>
+  </div>
+  <div class="flow-progress"><span id="flow-progress-label">Step 1 of {{ nodes|length }}</span><div class="progress-track"><span id="flow-progress-bar"></span></div><div><button type="button" class="button button-soft button-small" id="flow-back" disabled>← Back</button><button type="button" class="button button-soft button-small" id="flow-next">Next →</button></div></div>
+  <div class="flow-key"><span><i class="key-dot key-account"></i> Your journey</span><span><i class="key-dot key-learn"></i> Learn and prepare</span><span><i class="key-dot key-build"></i> Build experience</span><span><i class="key-dot key-launch"></i> Career opportunities</span></div>
+  <div class="flow-viewport" id="flow-viewport"><div class="flowchart" id="flowchart" data-count="{{ nodes|length }}">
+    {% for node in nodes %}
+      <article class="flow-node flow-{{ node.kind }} {{ 'is-current' if loop.first else '' }}" data-step="{{ loop.index0 }}" tabindex="0"><span class="flow-node-icon">{{ node.icon }}</span><span class="flow-node-number">{{ '%02d'|format(loop.index) }}</span><h3>{{ node.title }}</h3>{% if loop.last %}<span class="flow-finish-label">YOUR FUTURE GOAL</span>{% endif %}</article>
+      {% if not loop.last %}<div class="flow-connector" aria-hidden="true"><span>↓</span></div>{% endif %}
+    {% endfor %}
+  </div></div>
+  <div class="flow-bottom-note"><span>✳</span><p><strong>A roadmap, not a rulebook.</strong> Entry requirements, fees, examination dates and job prospects change. Check official institution and employer websites before making decisions.</p></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/flowchart.js') }}" defer></script>{% endblock %}

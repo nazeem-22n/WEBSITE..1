@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Your dashboard | CareerCompass{% endblock %}
+{% block content %}
+<section class="page-shell">
+  <div class="welcome-banner">
+    <div class="welcome-copy"><span class="eyebrow eyebrow-light">YOUR PERSONAL CAREER SPACE</span><h1>Good to have you here, {{ g.student.name.split()[0] }}.</h1><p>Your career journey is yours. Let’s find the next step that feels right.</p></div>
+    <div class="dashboard-globe" aria-hidden="true">
+      <div class="globe-scene dashboard-globe-scene">
+        <div class="globe-aura"></div>
+        <div class="globe-orbit globe-orbit-back"></div>
+        <div class="globe-orbit globe-orbit-side"></div>
+        <div class="globe-orb"><span class="globe-continent"></span><span class="globe-grid"></span><span class="globe-shine"></span></div>
+        <div class="globe-orbit globe-orbit-front"></div>
+        <div class="globe-center"><span>✦</span><small>YOUR<br>NEXT STEP</small></div>
+        <span class="globe-node node-ai">AI</span>
+        <span class="globe-node node-data">DATA</span>
+        <span class="globe-node node-design">GROW</span>
+        <span class="globe-node node-build">GOAL</span>
+      </div>
+    </div>
+    <div class="welcome-id"><span>STUDENT ID</span><strong>{{ g.student.student_id }}</strong></div>
+  </div>
+  <div class="dashboard-title-row"><div><span class="eyebrow">YOUR DASHBOARD</span><h2>Where would you like to begin?</h2></div><a class="button button-outline button-small" href="{{ url_for('profile') }}">View my profile →</a></div>
+  <div class="dashboard-grid">
+    <a class="dashboard-action action-primary" href="{{ url_for('details') }}"><span class="dash-icon">✎</span><span class="action-step">YOUR STARTING POINT</span><h3>{% if profile.age %}Update your student details{% else %}Tell us about yourself{% endif %}</h3><p>Share your studies, strengths, interests and goals.</p><span class="card-arrow">→</span></a>
+    <a class="dashboard-action action-lilac" href="{{ url_for('profile') }}"><span class="dash-icon">◎</span><span class="action-step">YOUR STORY SO FAR</span><h3>Student profile summary</h3><p>See your personal and academic information together.</p><span class="card-arrow">→</span></a>
+    <a class="dashboard-action action-blue" href="{{ url_for('recommendations') }}"><span class="dash-icon">✦</span><span class="action-step">A FEW DIRECTIONS TO EXPLORE</span><h3>Career recommendations</h3><p>{% if recommendation_count %}Refresh your personalized matches and explore why they fit.{% else %}See career directions matched to your interests.{% endif %}</p><span class="card-arrow">→</span></a>
+    <a class="dashboard-action action-peach" href="{{ url_for('flowchart') }}"><span class="dash-icon">↗</span><span class="action-step">YOUR NEXT STEPS</span><h3>{% if selected %}Your {{ selected.name }} roadmap{% else %}Build your career roadmap{% endif %}</h3><p>Turn your career choice into a sequence of achievable steps.</p><span class="card-arrow">→</span></a>
+  </div>
+  <div class="dashboard-bottom">
+    <div class="dashboard-tip"><span class="tip-icon">✳</span><div><b>There’s no rush to have it all figured out.</b><p>Start by exploring what interests you. The clearer steps will come as you learn more.</p></div></div>
+    <a class="quick-link" href="{{ url_for('careers') }}">Browse career fields <span>↗</span></a>
+    <a class="quick-link" href="{{ url_for('resources') }}">Courses, certifications & exams <span>↗</span></a>
+  </div>
+</section>
+{% endblock %}

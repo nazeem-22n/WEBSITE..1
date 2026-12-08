@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Explore career fields | CareerCompass{% endblock %}
+{% block content %}
+<section class="page-shell"><div class="page-heading"><span class="eyebrow">EXPLORE THE POSSIBILITIES</span><h1>Find a field that <span>sparks your curiosity.</span></h1><p>Learn about different career areas, what they ask for and where you could go next.</p></div>
+  <div class="career-search"><label for="career-search">Find a career</label><input id="career-search" type="search" placeholder="Search careers, skills or interests…"><span>⌕</span></div>
+  <div class="career-directory" id="career-directory">
+  {% for slug, career in careers.items() %}
+    <article class="career-directory-card" data-search="{{ (career.name ~ ' ' ~ career.description ~ ' ' ~ career.skills ~ ' ' ~ career.keywords|join(' '))|lower }}">
+      <span class="career-icon">{{ career.icon }}</span><span class="eyebrow">CAREER FIELD</span><h2>{{ career.name }}</h2><p>{{ career.description }}</p><div class="career-skill"><small>SKILLS TO EXPLORE</small><span>{{ career.skills }}</span></div><a class="text-link" href="{{ url_for('career_detail', career_slug=slug) }}">Explore this career <span>→</span></a>
+    </article>
+  {% endfor %}
+  </div><p id="no-careers" class="empty-search" hidden>No careers match that search. Try another skill or field.</p>
+</section>
+{% endblock %}

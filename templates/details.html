@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Student details | CareerCompass{% endblock %}
+{% block content %}
+<section class="page-shell form-page">
+  <div class="page-heading"><span class="eyebrow">STEP 01 · YOUR STARTING POINT</span><h1>Tell us what makes you, <span>you.</span></h1><p>A little about your background helps us suggest career directions that are worth exploring. Fields marked with * are required.</p></div>
+  {% if errors %}<div class="form-errors" role="alert">{% for error in errors %}<p>{{ error }}</p>{% endfor %}</div>{% endif %}
+  <form method="post" class="details-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <fieldset class="detail-section"><legend><span>01</span> Personal information</legend><div class="details-grid">
+      <label>Student name *<input name="name" value="{{ profile.name or '' }}" required></label>
+      <label>Age *<input name="age" type="number" min="13" max="100" value="{{ profile.age or '' }}" required></label>
+      <label>Email address *<input name="email" type="email" value="{{ profile.email or '' }}" required></label>
+      <label>Location *<input name="location" value="{{ profile.location or '' }}" placeholder="City, state or region" required></label>
+    </div></fieldset>
+    <fieldset class="detail-section"><legend><span>02</span> Educational information</legend><div class="details-grid">
+      <label>Current education level *<select name="education_level" required><option value="">Choose your current level</option>{% for option in ['High school', 'Diploma', 'Undergraduate', 'Postgraduate', 'Other'] %}<option {{ 'selected' if profile.education_level == option else '' }}>{{ option }}</option>{% endfor %}</select></label>
+      <label>Course or stream *<input name="course_stream" value="{{ profile.course_stream or '' }}" placeholder="e.g. Computer Science, Commerce" required></label>
+      <label>College name *<input name="college_name" value="{{ profile.college_name or '' }}" required></label>
+      <label>10th percentage<input name="tenth_percentage" type="number" min="0" max="100" step="0.01" value="{{ profile.tenth_percentage if profile.tenth_percentage is not none else '' }}" placeholder="0–100"></label>
+      <label>12th or diploma percentage<input name="twelfth_percentage" type="number" min="0" max="100" step="0.01" value="{{ profile.twelfth_percentage if profile.twelfth_percentage is not none else '' }}" placeholder="0–100"></label>
+      <label>Current CGPA<input name="current_cgpa" type="number" min="0" max="10" step="0.01" value="{{ profile.current_cgpa if profile.current_cgpa is not none else '' }}" placeholder="0–10"></label>
+    </div></fieldset>
+    <fieldset class="detail-section"><legend><span>03</span> Skills and interests</legend><div class="details-grid">
+      <label>Technical skills<input name="technical_skills" value="{{ profile.technical_skills or '' }}" placeholder="Separate skills with commas"></label>
+      <label>Non-technical skills<input name="non_technical_skills" value="{{ profile.non_technical_skills or '' }}" placeholder="e.g. Communication, teamwork"></label>
+      <label>Favourite subjects<input name="favourite_subjects" value="{{ profile.favourite_subjects or '' }}" placeholder="e.g. Mathematics, Biology"></label>
+      <label>Areas of interest<input name="areas_of_interest" value="{{ profile.areas_of_interest or '' }}" placeholder="Separate interests with commas"></label>
+      <label class="full-span">Hobbies<textarea name="hobbies" rows="2" placeholder="What do you enjoy outside your studies?">{{ profile.hobbies or '' }}</textarea></label>
+    </div></fieldset>
+    <fieldset class="detail-section"><legend><span>04</span> Career preferences</legend><div class="details-grid">
+      <label>Preferred career field *<select name="career_field" required><option value="">Choose an area to explore</option>{% for value in ['Artificial Intelligence', 'Machine Learning', 'Data Science', 'Software Development', 'Cybersecurity', 'Web Development', 'Government Jobs', 'Banking', 'Teaching', 'Business Management', 'Still exploring'] %}<option {{ 'selected' if profile.career_field == value else '' }}>{{ value }}</option>{% endfor %}</select></label>
+      <label>Preferred sector *<select name="sector_preference" required><option value="">Choose your preference</option>{% for value in ['Government', 'Private', 'Both / open to either'] %}<option {{ 'selected' if profile.sector_preference == value else '' }}>{{ value }}</option>{% endfor %}</select></label>
+      <label>Interested in higher education? *<select name="higher_education" required><option value="">Choose an answer</option>{% for value in ['Yes', 'No', 'Not sure yet'] %}<option {{ 'selected' if profile.higher_education == value else '' }}>{{ value }}</option>{% endfor %}</select></label>
+      <label class="full-span">Your future career goal *<textarea name="career_goal" rows="2" placeholder="What would you like to work towards?" required>{{ profile.career_goal or '' }}</textarea></label>
+    </div></fieldset>
+    <div class="form-actions"><button class="button button-outline" type="reset">Reset form</button><button class="button button-primary button-large" type="submit">Save details & view my profile <span>→</span></button></div>
+  </form>
+</section>
+{% endblock %}

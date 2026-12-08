@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#191746">
+  <meta name="description" content="Practical career guidance, personalized recommendations and a roadmap to your next opportunity.">
+  <title>{% block title %}Career Guidance and Information Portal{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="{{ 'dashboard-page' if request.endpoint == 'dashboard' else '' }}">
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('home') }}" aria-label="Career Guidance and Information Portal home">
+      <span class="brand-mark">C<span>G</span></span>
+      <span class="brand-copy">Career<span>Compass</span></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="top-nav" aria-label="Main navigation">
+      {% if session.get('student_id') %}
+        <a href="{{ url_for('dashboard') }}">My dashboard</a>
+        <a href="{{ url_for('careers') }}">Careers</a>
+        <a href="{{ url_for('resources') }}">Learning resources</a>
+        <span class="nav-student">{{ session.get('student_id') }}</span>
+        <form action="{{ url_for('logout') }}" method="post" class="inline-form">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="button button-outline button-small" type="submit">Log out</button>
+        </form>
+      {% else %}
+        <a href="{{ url_for('home') }}#about">About</a>
+        <a href="{{ url_for('home') }}#careers">Explore careers</a>
+        <a href="{{ url_for('home') }}#contact">Contact</a>
+        <a class="button button-outline button-small" href="{{ url_for('login') }}">Log in</a>
+        <a class="button button-primary button-small" href="{{ url_for('register') }}">Create account</a>
+      {% endif %}
+    </nav>
+  </header>
+
+  {% set current_student = g.get('student') %}
+  {% if session.get('student_id') and request.endpoint not in ('home', 'register', 'login', 'forgot_password', 'reset_password') %}
+  <aside class="sidebar" aria-label="Student dashboard">
+    <p class="side-label">YOUR SPACE</p>
+    <a class="{{ 'active' if request.endpoint == 'dashboard' else '' }}" href="{{ url_for('dashboard') }}"><span>⌂</span> Dashboard home</a>
+    <a class="{{ 'active' if request.endpoint == 'profile' else '' }}" href="{{ url_for('profile') }}"><span>◎</span> My profile</a>
+    <a class="{{ 'active' if request.endpoint == 'details' else '' }}" href="{{ url_for('details') }}"><span>✎</span> Student details</a>
+    <a class="{{ 'active' if request.endpoint == 'recommendations' else '' }}" href="{{ url_for('recommendations') }}"><span>✦</span> Career recommendations</a>
+    <a class="{{ 'active' if request.endpoint == 'flowchart' else '' }}" href="{{ url_for('flowchart') }}"><span>↗</span> Career roadmap</a>
+    <a class="{{ 'active' if request.endpoint == 'resources' else '' }}" href="{{ url_for('resources') }}"><span>▤</span> Courses & exams</a>
+    <a class="{{ 'active' if request.endpoint in ('careers', 'career_detail') else '' }}" href="{{ url_for('careers') }}"><span>⌕</span> Career opportunities</a>
+    <div class="sidebar-student">
+      <div class="avatar">{{ (current_student.name if current_student else 'S')[:1]|upper }}</div>
+      <div><strong>{{ current_student.name if current_student else 'Student' }}</strong><small>{{ current_student.student_id if current_student else session.get('student_id', '') }}</small></div>
+    </div>
+  </aside>
+  {% endif %}
+
+  <main class="{{ 'with-sidebar' if session.get('student_id') and request.endpoint not in ('home', 'register', 'login') else '' }}">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-stack" aria-live="polite">
+          {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="footer">
+    <div class="footer-inner">
+      <a class="brand brand-footer" href="{{ url_for('home') }}"><span class="brand-mark">C<span>G</span></span><span class="brand-copy">Career<span>Compass</span></span></a>
+      <p>Clearer choices. Confident next steps.</p>
+      <span>© {{ current_year }} Career Guidance and Information Portal</span>
+    </div>
+  </footer>
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

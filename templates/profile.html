@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}My student profile | CareerCompass{% endblock %}
+{% block content %}
+<section class="page-shell">
+  <div class="page-heading page-heading-row"><div><span class="eyebrow">YOUR STORY SO FAR</span><h1>Your student <span>profile.</span></h1><p>This is your information, all in one place. Take a look before exploring your career matches.</p></div><span class="profile-student-id">{{ profile.student_id }}</span></div>
+  <div class="profile-grid">
+    <article class="profile-card profile-card-wide"><div class="profile-card-heading"><span class="profile-card-icon icon-purple">◎</span><div><span class="eyebrow">01 · WHO YOU ARE</span><h2>Personal details</h2></div></div><div class="summary-grid">
+      <div><small>Student name</small><strong>{{ profile.name }}</strong></div><div><small>Age</small><strong>{{ profile.age }}</strong></div><div><small>Email address</small><strong>{{ profile.email }}</strong></div><div><small>Mobile number</small><strong>{{ profile.mobile }}</strong></div><div><small>Location</small><strong>{{ profile.location }}</strong></div><div><small>College</small><strong>{{ profile.college_name }}</strong></div>
+    </div></article>
+    <article class="profile-card"><div class="profile-card-heading"><span class="profile-card-icon icon-blue">▤</span><div><span class="eyebrow">02 · WHAT YOU’RE STUDYING</span><h2>Educational details</h2></div></div><div class="summary-grid summary-grid-single">
+      <div><small>Current education level</small><strong>{{ profile.education_level }}</strong></div><div><small>Course or stream</small><strong>{{ profile.course_stream }}</strong></div>
+    </div></article>
+    <article class="profile-card"><div class="profile-card-heading"><span class="profile-card-icon icon-orange">↗</span><div><span class="eyebrow">03 · YOUR PROGRESS</span><h2>Academic performance</h2></div></div><div class="academic-stats">
+      <div><small>10th</small><strong>{{ (profile.tenth_percentage|string + '%') if profile.tenth_percentage is not none else 'Not added' }}</strong></div>
+      <div><small>12th / diploma</small><strong>{{ (profile.twelfth_percentage|string + '%') if profile.twelfth_percentage is not none else 'Not added' }}</strong></div>
+      <div><small>Current CGPA</small><strong>{{ profile.current_cgpa if profile.current_cgpa is not none else 'Not added' }}</strong></div>
+    </div></article>
+    <article class="profile-card"><div class="profile-card-heading"><span class="profile-card-icon icon-green">✦</span><div><span class="eyebrow">04 · WHAT YOU BRING</span><h2>Skills</h2></div></div>
+      <div class="summary-list"><div><small>Technical skills</small><p>{{ profile.technical_skills or 'Not added yet' }}</p></div><div><small>Non-technical skills</small><p>{{ profile.non_technical_skills or 'Not added yet' }}</p></div></div>
+    </article>
+    <article class="profile-card"><div class="profile-card-heading"><span class="profile-card-icon icon-pink">♡</span><div><span class="eyebrow">05 · WHAT YOU ENJOY</span><h2>Interests and hobbies</h2></div></div>
+      <div class="summary-list"><div><small>Favourite subjects</small><p>{{ profile.favourite_subjects or 'Not added yet' }}</p></div><div><small>Areas of interest</small><p>{{ profile.areas_of_interest or 'Not added yet' }}</p></div><div><small>Hobbies</small><p>{{ profile.hobbies or 'Not added yet' }}</p></div></div>
+    </article>
+    <article class="profile-card profile-card-wide"><div class="profile-card-heading"><span class="profile-card-icon icon-orange">◎</span><div><span class="eyebrow">06 · WHERE YOU’D LIKE TO GO</span><h2>Career preferences</h2></div></div><div class="summary-grid">
+      <div><small>Preferred career field</small><strong>{{ profile.career_field }}</strong></div><div><small>Preferred sector</small><strong>{{ profile.sector_preference }}</strong></div><div><small>Higher education</small><strong>{{ profile.higher_education }}</strong></div><div class="full-span"><small>Future career goal</small><strong>{{ profile.career_goal }}</strong></div>
+    </div></article>
+  </div>
+  <div class="profile-actions"><a class="button button-outline button-large" href="{{ url_for('details') }}">← Edit details</a><a class="button button-primary button-large" href="{{ url_for('recommendations') }}">Continue to career guidance <span>→</span></a></div>
+  <details class="account-delete"><summary>Delete my account and student information</summary><p>This permanently removes your login, profile, saved recommendations and selected career roadmap.</p><form action="{{ url_for('delete_account') }}" method="post" class="delete-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label>Current password<input type="password" name="password" autocomplete="current-password" required></label><label>Type DELETE to confirm<input name="confirmation" autocomplete="off" required></label><button class="button button-danger" type="submit">Permanently delete my account</button></form></details>
+</section>
+{% endblock %}

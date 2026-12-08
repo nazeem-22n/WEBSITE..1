@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}{{ error.code }} | CareerCompass{% endblock %}
+{% block content %}
+<section class="error-page"><span class="error-code">{{ error.code }}</span><h1>Let’s find our way back.</h1><p>{{ error.description or 'That page could not be found.' }}</p><a class="button button-primary" href="{{ url_for('dashboard') if session.get('student_id') else url_for('home') }}">Go to safety <span>→</span></a></section>
+{% endblock %}

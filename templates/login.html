@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Student login | CareerCompass{% endblock %}
+{% block content %}
+<section class="auth-shell login-shell">
+  <div class="auth-aside login-aside"><span class="eyebrow eyebrow-light">WELCOME BACK</span><h1>Your next step is waiting.</h1><p>Pick up where you left off and keep building a future that feels like yours.</p><div class="login-quote">“You don’t have to see the whole staircase. Just take the first step.”<small>— Martin Luther King Jr.</small></div></div>
+  <div class="auth-card login-card"><span class="eyebrow">STUDENT PORTAL</span><h2>Log in to your account</h2><p class="muted">Enter the Student ID you received when you registered.</p>
+    {% if error %}<div class="form-errors" role="alert"><p>{{ error }}</p></div>{% endif %}
+    <form method="post" class="form-stack">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Student ID<input name="student_id" autocomplete="username" placeholder="e.g. CGP2026001" value="{{ student_id }}" required></label>
+      <label>Password<span class="password-wrap"><input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Your password" required><button class="password-toggle" type="button" aria-label="Show password">Show</button></span></label>
+      <div class="login-options"><a href="{{ url_for('forgot_password') }}">Forgot your password?</a><span>Ask your college administrator for help</span></div>
+      <button class="button button-primary button-full button-large" type="submit">Log in securely <span>→</span></button>
+      <p class="form-footnote">New to CareerCompass? <a href="{{ url_for('register') }}">Register a student account</a></p>
+    </form>
+  </div>
+</section>
+{% endblock %}
